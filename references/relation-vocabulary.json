@@ -1,0 +1,170 @@
+{
+  "version": "1.0.0",
+  "relations": {
+    "increases": {
+      "inverse": "decreases",
+      "object_kind": "quantity",
+      "sign": "+"
+    },
+    "decreases": {
+      "inverse": "increases",
+      "object_kind": "quantity",
+      "sign": "-"
+    },
+    "achieves": {
+      "inverse": null,
+      "object_kind": "metric_value",
+      "sign": null
+    },
+    "outperforms": {
+      "inverse": "underperforms",
+      "object_kind": "entity",
+      "sign": "+"
+    },
+    "underperforms": {
+      "inverse": "outperforms",
+      "object_kind": "entity",
+      "sign": "-"
+    },
+    "equals": {
+      "inverse": "equals",
+      "object_kind": "quantity",
+      "sign": "="
+    },
+    "exceeds": {
+      "inverse": null,
+      "object_kind": "threshold",
+      "sign": ">"
+    },
+    "correlates_with": {
+      "inverse": "correlates_with",
+      "object_kind": "quantity",
+      "sign": null
+    },
+    "causes": {
+      "inverse": null,
+      "object_kind": "phenomenon",
+      "sign": null
+    },
+    "requires": {
+      "inverse": null,
+      "object_kind": "condition",
+      "sign": null
+    },
+    "improves": {
+      "inverse": "reduces",
+      "object_kind": "quantity",
+      "sign": "+"
+    },
+    "reduces": {
+      "inverse": "improves",
+      "object_kind": "quantity",
+      "sign": "-"
+    },
+    "predicts": {
+      "inverse": null,
+      "object_kind": "quantity",
+      "sign": null
+    },
+    "is_composed_of": {
+      "inverse": null,
+      "object_kind": "structure",
+      "sign": null
+    },
+    "is_component_of": {
+      "inverse": "is_composed_of",
+      "object_kind": "structure",
+      "sign": null
+    },
+    "uses": {
+      "inverse": null,
+      "object_kind": "method",
+      "sign": null
+    },
+    "extends": {
+      "inverse": null,
+      "object_kind": "method",
+      "sign": null
+    },
+    "replaces": {
+      "inverse": null,
+      "object_kind": "method",
+      "sign": null
+    },
+    "is_equivalent_to": {
+      "inverse": "is_equivalent_to",
+      "object_kind": "entity",
+      "sign": "="
+    },
+    "is_associated_with": {
+      "inverse": "is_associated_with",
+      "object_kind": "entity",
+      "sign": null
+    },
+    "has_no_effect_on": {
+      "inverse": null,
+      "object_kind": "quantity",
+      "sign": "0"
+    },
+    "is_defined_as": {
+      "inverse": null,
+      "object_kind": "definition",
+      "sign": null
+    },
+    "measures": {
+      "inverse": null,
+      "object_kind": "quantity",
+      "sign": null
+    },
+    "reports": {
+      "inverse": null,
+      "object_kind": "quantity",
+      "sign": null
+    }
+  },
+  "claim_types": [
+    "empirical_numeric",
+    "comparative",
+    "causal",
+    "methodological",
+    "negative",
+    "definitional",
+    "observational"
+  ],
+  "entity_types": [
+    "model",
+    "method",
+    "dataset",
+    "metric",
+    "material",
+    "population",
+    "gene",
+    "protein",
+    "system",
+    "theory",
+    "quantity",
+    "phenomenon",
+    "other"
+  ],
+  "condition_types": [
+    "dataset",
+    "evaluation_split",
+    "comparison",
+    "model_variant",
+    "scope",
+    "phase",
+    "hardware",
+    "hedge",
+    "caveat",
+    "population",
+    "setting",
+    "checkpoint_interval",
+    "aggregation"
+  ],
+  "notes": {
+    "purpose": "controlled vocabulary for object relations and claim typing",
+    "direction_rule": "relation direction is subject -> object; never invert without swapping subject/object",
+    "inverse_rule": "a pair (A rel B) and (B inverse(rel) A) is flagged C003",
+    "extension": "add relations only with an explicit inverse (or null) and object_kind"
+  }
+}
