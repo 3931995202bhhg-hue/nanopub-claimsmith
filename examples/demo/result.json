@@ -1,0 +1,2239 @@
+{
+  "case_id": "case-demo-attention",
+  "status": "success",
+  "skill": {
+    "name": "nanopub-claimsmith",
+    "version": "1.0.0",
+    "schema_version": "1.0.0"
+  },
+  "task": {
+    "question": "Decompose the paper's key empirical and methodological claims into independently checkable assertions, each bound to a verbatim evidence span in the source PDF.",
+    "answers": [
+      {
+        "answer": "Reducing the attention key size dk hurts Transformer model quality.",
+        "assertion_ids": [
+          "assertion:sha256:d0a5b2683b7425b65950e3b589a75a3b"
+        ],
+        "note": "extractive answer (question-token overlap 0.06); verbatim basis on page 9"
+      }
+    ],
+    "answer_mode": "extractive"
+  },
+  "nanopublications": [
+    {
+      "nanopub_id": "nanopub:sha256:96da5ec63d8db7625b88c780e8e17d44",
+      "assertion": {
+        "assertion_id": "assertion:sha256:eb25bc7049dd789e5946ff60ff11ca28",
+        "text": "The Transformer (big) achieves 28.4 BLEU on the WMT 2014 English-to-German translation task.",
+        "claim_type": "empirical_numeric",
+        "subject": {
+          "name": "Transformer (big)",
+          "type": "model"
+        },
+        "relation": "achieves",
+        "object": {
+          "name": "BLEU score",
+          "value": 28.4,
+          "unit": "BLEU",
+          "role": "metric_value"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "dataset",
+            "text": "WMT 2014 English-to-German"
+          },
+          {
+            "type": "evaluation_split",
+            "text": "newstest2014"
+          },
+          {
+            "type": "model_variant",
+            "text": "Transformer (big), bottom line of Table 3"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "BLEU",
+            "value": 28.4,
+            "unit": "BLEU"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.",
+            "page": 1,
+            "paragraph": 0,
+            "page_char_start": 1164,
+            "page_char_end": 1323,
+            "global_start": 1164,
+            "global_end": 1323,
+            "locator": "Abstract",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          },
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.",
+            "page": 8,
+            "paragraph": 0,
+            "page_char_start": 1220,
+            "page_char_end": 1477,
+            "global_start": 22642,
+            "global_end": 22899,
+            "locator": "Section 6.1, first paragraph",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "two independent verbatim spans (abstract + results) agree",
+          "n_evidence": 2,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C01"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:f7c4faf330f5a2c2df5bdaaa3ba6a9e6",
+      "assertion": {
+        "assertion_id": "assertion:sha256:56ef417259673059a0a9a867e28d7ab1",
+        "text": "The Transformer (big) achieves a BLEU score of 41.8 on the WMT 2014 English-to-French translation task.",
+        "claim_type": "empirical_numeric",
+        "subject": {
+          "name": "Transformer (big)",
+          "type": "model"
+        },
+        "relation": "achieves",
+        "object": {
+          "name": "BLEU score",
+          "value": 41.8,
+          "unit": "BLEU",
+          "role": "metric_value"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "dataset",
+            "text": "WMT 2014 English-to-French"
+          },
+          {
+            "type": "aggregation",
+            "text": "single model (not an ensemble)"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "BLEU",
+            "value": 41.8,
+            "unit": "BLEU"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+            "page": 1,
+            "paragraph": 0,
+            "page_char_start": 1324,
+            "page_char_end": 1574,
+            "global_start": 1324,
+            "global_end": 1574,
+            "locator": "Abstract",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim abstract span; Table 2 reports the same 41.8",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C02"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:0c8a1cce591906077295de5e2004b860",
+      "assertion": {
+        "assertion_id": "assertion:sha256:9a168f62616ccd5d6386cfb201a30489",
+        "text": "The Transformer (big) achieves a BLEU score of 41.0 on the WMT 2014 English-to-French translation task.",
+        "claim_type": "empirical_numeric",
+        "subject": {
+          "name": "Transformer (big)",
+          "type": "model"
+        },
+        "relation": "achieves",
+        "object": {
+          "name": "BLEU score",
+          "value": 41.0,
+          "unit": "BLEU",
+          "role": "metric_value"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "dataset",
+            "text": "WMT 2014 English-to-French"
+          },
+          {
+            "type": "aggregation",
+            "text": "single model (not an ensemble)"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "BLEU",
+            "value": 41.0,
+            "unit": "BLEU"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.0, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model.",
+            "page": 8,
+            "paragraph": 0,
+            "page_char_start": 1736,
+            "page_char_end": 1968,
+            "global_start": 23158,
+            "global_end": 23390,
+            "locator": "Section 6.1, second paragraph",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span in Section 6.1; contradicts the abstract and Table 2 (41.8)",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C03"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:34711f9f2a4eae945e54db027efff27b",
+      "assertion": {
+        "assertion_id": "assertion:sha256:4e8adaac7442bfe42a70c7406b520e40",
+        "text": "The Transformer (big) outperforms the best previously reported models, including ensembles, by more than 2.0 BLEU on WMT 2014 English-to-German.",
+        "claim_type": "comparative",
+        "subject": {
+          "name": "Transformer (big)",
+          "type": "model"
+        },
+        "relation": "outperforms",
+        "object": {
+          "name": "best previously reported models including ensembles",
+          "value": 2.0,
+          "unit": "BLEU",
+          "role": "margin"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "dataset",
+            "text": "WMT 2014 English-to-German"
+          },
+          {
+            "type": "comparison",
+            "text": "baseline = best previously reported models, including ensembles"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "BLEU margin",
+            "value": 2.0,
+            "unit": "BLEU"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.",
+            "page": 8,
+            "paragraph": 0,
+            "page_char_start": 1220,
+            "page_char_end": 1477,
+            "global_start": 22642,
+            "global_end": 22899,
+            "locator": "Section 6.1",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span; margin is stated as a lower bound ('more than')",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C04"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:91a1a129edb2bf4ea07c80dc9a90e873",
+      "assertion": {
+        "assertion_id": "assertion:sha256:5567c7b96676c0b4150737abd0f969c5",
+        "text": "The Transformer encoder is composed of a stack of N = 6 identical layers.",
+        "claim_type": "methodological",
+        "subject": {
+          "name": "Transformer encoder",
+          "type": "component"
+        },
+        "relation": "is_composed_of",
+        "object": {
+          "name": "identical layers",
+          "value": 6,
+          "unit": "layers",
+          "role": "count"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "model_variant",
+            "text": "base and big models (Section 3.1)"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "encoder layers",
+            "value": 6,
+            "unit": "layers"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "The encoder is composed of a stack of N = 6 identical layers.",
+            "page": 3,
+            "paragraph": 0,
+            "page_char_start": 302,
+            "page_char_end": 363,
+            "global_start": 7409,
+            "global_end": 7470,
+            "locator": "Section 3.1 Encoder",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C05"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:69a4d5088842c7e70aefde5c1be18b33",
+      "assertion": {
+        "assertion_id": "assertion:sha256:5d69643559c485dca18b1cc21d96eb4a",
+        "text": "The Transformer decoder is composed of a stack of N = 6 identical layers.",
+        "claim_type": "methodological",
+        "subject": {
+          "name": "Transformer decoder",
+          "type": "component"
+        },
+        "relation": "is_composed_of",
+        "object": {
+          "name": "identical layers",
+          "value": 6,
+          "unit": "layers",
+          "role": "count"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "model_variant",
+            "text": "base and big models (Section 3.1)"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "decoder layers",
+            "value": 6,
+            "unit": "layers"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "The decoder is also composed of a stack of N = 6 identical layers.",
+            "page": 3,
+            "paragraph": 0,
+            "page_char_start": 932,
+            "page_char_end": 998,
+            "global_start": 8039,
+            "global_end": 8105,
+            "locator": "Section 3.1 Decoder",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C06"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:1579ca5a9dcea5fc6b59a2ca8d4d03a4",
+      "assertion": {
+        "assertion_id": "assertion:sha256:756b5e5ac1f61c6698d9df9fe061c3b2",
+        "text": "All sub-layers and embedding layers in the Transformer produce outputs of dimension dmodel = 512.",
+        "claim_type": "methodological",
+        "subject": {
+          "name": "sub-layers and embedding layers",
+          "type": "component"
+        },
+        "relation": "equals",
+        "object": {
+          "name": "output dimension dmodel",
+          "value": 512,
+          "unit": "dimensions",
+          "role": "count"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "scope",
+            "text": "required to make residual connections possible"
+          },
+          {
+            "type": "model_variant",
+            "text": "base model"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "dmodel",
+            "value": 512,
+            "unit": "dimensions"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "To facilitate these residual connections, all sub-layers in the model, as well as the embedding layers, produce outputs of dimension dmodel = 512.",
+            "page": 3,
+            "paragraph": 0,
+            "page_char_start": 776,
+            "page_char_end": 922,
+            "global_start": 7883,
+            "global_end": 8029,
+            "locator": "Section 3.1",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C07"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:670a7ba89be4d0475b2e6b4d1c2dde3f",
+      "assertion": {
+        "assertion_id": "assertion:sha256:16698866ff920e2f2d66031541b6b2b1",
+        "text": "The base Transformer models were trained for a total of 100,000 steps.",
+        "claim_type": "methodological",
+        "subject": {
+          "name": "base Transformer models",
+          "type": "model"
+        },
+        "relation": "equals",
+        "object": {
+          "name": "training steps",
+          "value": 100000,
+          "unit": "steps",
+          "role": "count"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "model_variant",
+            "text": "base models, Section 5.2"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "training steps",
+            "value": 100000,
+            "unit": "steps"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "We trained the base models for a total of 100,000 steps or 12 hours.",
+            "page": 7,
+            "paragraph": 0,
+            "page_char_start": 2564,
+            "page_char_end": 2632,
+            "global_start": 20666,
+            "global_end": 20734,
+            "locator": "Section 5.2 Hardware and Schedule",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C08"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:d71a3184c83539d13682f8fd8e870bc2",
+      "assertion": {
+        "assertion_id": "assertion:sha256:c57d6ab979f96a4c38206b94c75358e3",
+        "text": "Training the base Transformer models took 12 hours.",
+        "claim_type": "methodological",
+        "subject": {
+          "name": "base Transformer models",
+          "type": "model"
+        },
+        "relation": "equals",
+        "object": {
+          "name": "training wall-clock time",
+          "value": 12,
+          "unit": "hours",
+          "role": "duration"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "model_variant",
+            "text": "base models, Section 5.2"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "training time",
+            "value": 12,
+            "unit": "hours"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "We trained the base models for a total of 100,000 steps or 12 hours.",
+            "page": 7,
+            "paragraph": 0,
+            "page_char_start": 2564,
+            "page_char_end": 2632,
+            "global_start": 20666,
+            "global_end": 20734,
+            "locator": "Section 5.2",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C09"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:e58d5ed94a09e87c713c0cf0992e24f4",
+      "assertion": {
+        "assertion_id": "assertion:sha256:c5f97c1dbf85f5f95f581a5be87a2a9d",
+        "text": "The big Transformer models were trained for 300,000 steps, i.e. 3.5 days.",
+        "claim_type": "methodological",
+        "subject": {
+          "name": "big Transformer models",
+          "type": "model"
+        },
+        "relation": "equals",
+        "object": {
+          "name": "training budget",
+          "value": 300000,
+          "unit": "steps",
+          "role": "count"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "model_variant",
+            "text": "big models, bottom line of Table 3"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "training steps",
+            "value": 300000,
+            "unit": "steps"
+          },
+          {
+            "name": "training time",
+            "value": 3.5,
+            "unit": "days"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "For our big models,(described on the bottom line of table 3), step time was 1.0 seconds. The big models were trained for 300,000 steps (3.5 days).",
+            "page": 7,
+            "paragraph": 0,
+            "page_char_start": 2633,
+            "page_char_end": 2779,
+            "global_start": 20735,
+            "global_end": 20881,
+            "locator": "Section 5.2",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C10"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:e6eb09d446c66a16a6ad3f9c33e7c063",
+      "assertion": {
+        "assertion_id": "assertion:sha256:ca6604700fb08e344577dfc2d97ab6b5",
+        "text": "The Transformer models were trained on 8 NVIDIA P100 GPUs.",
+        "claim_type": "methodological",
+        "subject": {
+          "name": "Transformer models",
+          "type": "model"
+        },
+        "relation": "uses",
+        "object": {
+          "name": "NVIDIA P100 GPUs",
+          "value": 8,
+          "unit": "GPUs",
+          "role": "count"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "hardware",
+            "text": "one machine with 8 GPUs"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "GPUs",
+            "value": 8,
+            "unit": "GPUs"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "We trained our models on one machine with 8 NVIDIA P100 GPUs.",
+            "page": 7,
+            "paragraph": 0,
+            "page_char_start": 2381,
+            "page_char_end": 2442,
+            "global_start": 20483,
+            "global_end": 20544,
+            "locator": "Section 5.2",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C11"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:bef194cd939c1b247d260f4787083f17",
+      "assertion": {
+        "assertion_id": "assertion:sha256:3591e0ae8f8b4325c6ef10bf207d70c8",
+        "text": "The WMT 2014 English-German training set consists of about 4.5 million sentence pairs.",
+        "claim_type": "observational",
+        "subject": {
+          "name": "WMT 2014 English-German dataset",
+          "type": "dataset"
+        },
+        "relation": "equals",
+        "object": {
+          "name": "sentence pairs",
+          "value": 4.5,
+          "unit": "million sentence pairs",
+          "role": "count"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "scope",
+            "text": "standard WMT 2014 English-German dataset"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "sentence pairs",
+            "value": 4.5,
+            "unit": "million"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs.",
+            "page": 7,
+            "paragraph": 0,
+            "page_char_start": 1764,
+            "page_char_end": 1870,
+            "global_start": 19866,
+            "global_end": 19972,
+            "locator": "Section 5.1",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span; approximate ('about')",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C12"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:4e72d3c9031c973f13548354b72f3939",
+      "assertion": {
+        "assertion_id": "assertion:sha256:afb77be86b1abb4ffddbb071e41de207",
+        "text": "The base Transformer model uses a dropout rate of Pdrop = 0.1.",
+        "claim_type": "methodological",
+        "subject": {
+          "name": "base Transformer model",
+          "type": "model"
+        },
+        "relation": "uses",
+        "object": {
+          "name": "dropout rate Pdrop",
+          "value": 0.1,
+          "unit": "probability",
+          "role": "hyperparameter"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "model_variant",
+            "text": "base model, Section 5.4"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "Pdrop",
+            "value": 0.1,
+            "unit": "probability"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "For the base model, we use a rate of Pdrop = 0.1.",
+            "page": 8,
+            "paragraph": 0,
+            "page_char_start": 950,
+            "page_char_end": 999,
+            "global_start": 22372,
+            "global_end": 22421,
+            "locator": "Section 5.4 Regularization",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C13"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:230fd84e82edfd5ce85a395e19849a5f",
+      "assertion": {
+        "assertion_id": "assertion:sha256:c4b4f5b6e9dfb470f249cf2e1768c8d8",
+        "text": "Label smoothing of value εls = 0.1 was employed during training.",
+        "claim_type": "methodological",
+        "subject": {
+          "name": "Transformer training procedure",
+          "type": "method"
+        },
+        "relation": "uses",
+        "object": {
+          "name": "label smoothing εls",
+          "value": 0.1,
+          "unit": "probability",
+          "role": "hyperparameter"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "phase",
+            "text": "during training"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "εls",
+            "value": 0.1,
+            "unit": "probability"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "During training, we employed label smoothing of value εls = 0.1 [36].",
+            "page": 8,
+            "paragraph": 0,
+            "page_char_start": 1016,
+            "page_char_end": 1085,
+            "global_start": 22438,
+            "global_end": 22507,
+            "locator": "Section 5.4",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C14"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:c3dc16228b63d815f7a05a6fcc7ddf90",
+      "assertion": {
+        "assertion_id": "assertion:sha256:cc7263655b48756b0687f9bb80552b92",
+        "text": "Beam search with a beam size of 4 and a length penalty α = 0.6 was used at inference.",
+        "claim_type": "methodological",
+        "subject": {
+          "name": "Transformer inference procedure",
+          "type": "method"
+        },
+        "relation": "uses",
+        "object": {
+          "name": "beam search",
+          "value": 4,
+          "unit": "beam size",
+          "role": "hyperparameter"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "phase",
+            "text": "inference / decoding"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "beam size",
+            "value": 4,
+            "unit": "beams"
+          },
+          {
+            "name": "length penalty α",
+            "value": 0.6,
+            "unit": "dimensionless"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "We used beam search with a beam size of 4 and length penalty α = 0.6 [38].",
+            "page": 8,
+            "paragraph": 0,
+            "page_char_start": 2264,
+            "page_char_end": 2338,
+            "global_start": 23686,
+            "global_end": 23760,
+            "locator": "Section 6.1, inference settings",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C15"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:d26489948bda350a9347ec18c3e42b7d",
+      "assertion": {
+        "assertion_id": "assertion:sha256:ed2783cfed58dc86075f10c3414b4f81",
+        "text": "The base Transformer model was obtained by averaging the last 5 checkpoints.",
+        "claim_type": "methodological",
+        "subject": {
+          "name": "base Transformer model",
+          "type": "model"
+        },
+        "relation": "uses",
+        "object": {
+          "name": "checkpoint averaging",
+          "value": 5,
+          "unit": "checkpoints",
+          "role": "count"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "model_variant",
+            "text": "base models"
+          },
+          {
+            "type": "checkpoint_interval",
+            "text": "checkpoints written at 10-minute intervals"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "checkpoints averaged",
+            "value": 5,
+            "unit": "checkpoints"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "For the base models, we used a single model obtained by averaging the last 5 checkpoints, which were written at 10-minute intervals.",
+            "page": 8,
+            "paragraph": 0,
+            "page_char_start": 2074,
+            "page_char_end": 2206,
+            "global_start": 23496,
+            "global_end": 23628,
+            "locator": "Section 6.1",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C16"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:6d2fe1172a62ec6667e8ecccef2ea337",
+      "assertion": {
+        "assertion_id": "assertion:sha256:70ac7e8e6a6af37c214a26eaa4d902a3",
+        "text": "Single-head attention is 0.9 BLEU worse than the best multi-head setting on the English-to-German development set.",
+        "claim_type": "comparative",
+        "subject": {
+          "name": "single-head attention",
+          "type": "method"
+        },
+        "relation": "underperforms",
+        "object": {
+          "name": "best multi-head setting",
+          "value": 0.9,
+          "unit": "BLEU",
+          "role": "margin"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "dataset",
+            "text": "WMT 2014 English-to-German development set, newstest2013"
+          },
+          {
+            "type": "comparison",
+            "text": "baseline = best attention-head configuration in Table 3, row (A)"
+          }
+        ],
+        "quantities": [
+          {
+            "name": "BLEU margin",
+            "value": 0.9,
+            "unit": "BLEU"
+          }
+        ]
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "While single-head attention is 0.9 BLEU worse than the best setting, quality also drops off with too many heads.",
+            "page": 9,
+            "paragraph": 0,
+            "page_char_start": 1194,
+            "page_char_end": 1306,
+            "global_start": 25810,
+            "global_end": 25922,
+            "locator": "Section 6.2, Table 3 row (A) discussion",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span; 'best setting' is left as the paper's own phrasing",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C17"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:ecda1b1b7579221e4f60143d774a1a61",
+      "assertion": {
+        "assertion_id": "assertion:sha256:d0a5b2683b7425b65950e3b589a75a3b",
+        "text": "Reducing the attention key size dk hurts Transformer model quality.",
+        "claim_type": "causal",
+        "subject": {
+          "name": "reducing attention key size dk",
+          "type": "method"
+        },
+        "relation": "reduces",
+        "object": {
+          "name": "model quality",
+          "type": "quantity",
+          "role": "outcome"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "scope",
+            "text": "Table 3 rows (B), English-to-German development set"
+          },
+          {
+            "type": "caveat",
+            "text": "authors' observation, not a controlled causal experiment"
+          }
+        ],
+        "quantities": []
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "In Table 3 rows (B), we observe that reducing the attention key size dk hurts model quality.",
+            "page": 9,
+            "paragraph": 0,
+            "page_char_start": 1307,
+            "page_char_end": 1399,
+            "global_start": 25923,
+            "global_end": 26015,
+            "locator": "Section 6.2",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span; causal wording is the authors', flagged as observation",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C18"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:0beefd9937f67349a390afb487e698cf",
+      "assertion": {
+        "assertion_id": "assertion:sha256:608bd89c7c7659bdea3edf713e94272c",
+        "text": "Individual attention heads appear to learn to perform different tasks.",
+        "claim_type": "observational",
+        "subject": {
+          "name": "individual attention heads",
+          "type": "component"
+        },
+        "relation": "is_associated_with",
+        "object": {
+          "name": "different tasks",
+          "type": "phenomenon",
+          "role": "behaviour"
+        },
+        "polarity": "affirms",
+        "hedge": true,
+        "conditions": [
+          {
+            "type": "hedge",
+            "text": "the paper's own hedge ('appear'); not an established fact"
+          }
+        ],
+        "quantities": []
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "Not only do individual attention heads clearly learn to perform different tasks, many appear to exhibit behavior related to the syntactic and semantic structure of the sentences.",
+            "page": 7,
+            "paragraph": 0,
+            "page_char_start": 1484,
+            "page_char_end": 1662,
+            "global_start": 19586,
+            "global_end": 19764,
+            "locator": "Section 4, end",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span; hedged by the authors, hedge preserved in the assertion",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C19"
+      }
+    },
+    {
+      "nanopub_id": "nanopub:sha256:2c90ec0ed0c1daedf82446176f289e0b",
+      "assertion": {
+        "assertion_id": "assertion:sha256:43846b9a96b0bc7cef7b84962626ff9e",
+        "text": "The Transformer requires a constant number of operations to relate signals from two arbitrary input or output positions.",
+        "claim_type": "methodological",
+        "subject": {
+          "name": "Transformer",
+          "type": "model"
+        },
+        "relation": "equals",
+        "object": {
+          "name": "number of operations between arbitrary positions",
+          "value": null,
+          "unit": "operations",
+          "role": "complexity"
+        },
+        "polarity": "affirms",
+        "hedge": false,
+        "conditions": [
+          {
+            "type": "caveat",
+            "text": "at the cost of reduced effective resolution from averaging attention-weighted positions, counteracted by Multi-Head Attention"
+          },
+          {
+            "type": "comparison",
+            "text": "contrast: linear for ConvS2S, logarithmic for ByteNet"
+          }
+        ],
+        "quantities": []
+      },
+      "provenance": {
+        "paper": {
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Lukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "year": 2017,
+          "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+          "version": "v7 (arXiv:1706.03762v7)",
+          "identifiers": {
+            "arxiv": "1706.03762v7",
+            "doi": null,
+            "url": "https://arxiv.org/abs/1706.03762v7"
+          },
+          "source": {
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "file": "paper.pdf",
+            "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "n_pages": 15,
+            "extractor": "pymupdf (pymupdf 2.2:)",
+            "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+          }
+        },
+        "evidence": [
+          {
+            "role": "supports",
+            "evidence_type": "direct",
+            "quote": "In the Transformer this is reduced to a constant number of operations, albeit at the cost of reduced effective resolution due to averaging attention-weighted positions, an effect we counteract with Multi-Head Attention as described in section 3.2.",
+            "page": 2,
+            "paragraph": 0,
+            "page_char_start": 2510,
+            "page_char_end": 2757,
+            "global_start": 5365,
+            "global_end": 5612,
+            "locator": "Section 2 Background",
+            "verified": true,
+            "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "match": {
+              "method": "exact_substring",
+              "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2"
+            }
+          }
+        ],
+        "extraction": {
+          "skill": {
+            "name": "nanopub-claimsmith",
+            "version": "1.0.0"
+          },
+          "created_at": "2026-11-29T11:13:49+00:00",
+          "method": "agent-quoted span + mechanical verbatim verification"
+        }
+      },
+      "pubinfo": {
+        "creator": "agent:deepseek-harness",
+        "created_at": "2026-11-29T11:13:49+00:00",
+        "confidence": {
+          "level": "high",
+          "basis": "verbatim span; the cost clause is preserved as a condition, not dropped",
+          "n_evidence": 1,
+          "all_spans_verified": true
+        },
+        "status": "supported",
+        "claim_cid": "C20"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "sha256:bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "file": "paper.pdf",
+      "sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "n_pages": 15,
+      "n_chars": 39454,
+      "extractor": "pymupdf",
+      "normalisation": "nfkc+vocab-dehyphen+ws-collapse@2",
+      "warnings": []
+    }
+  ],
+  "verification": {
+    "counts": {
+      "assertions": 20,
+      "errors": 0,
+      "warnings": 1
+    },
+    "coverage": {
+      "n_assertions": 20,
+      "n_with_verified_evidence": 20,
+      "evidence_rate": 1.0,
+      "n_evidence_spans": 21,
+      "n_direct_spans": 21,
+      "direct_span_rate": 1.0,
+      "pages_cited": [
+        1,
+        2,
+        3,
+        7,
+        8,
+        9
+      ],
+      "pages_total": 15,
+      "page_span": 0.5333,
+      "claim_type_mix": {
+        "empirical_numeric": 3,
+        "comparative": 2,
+        "methodological": 12,
+        "observational": 2,
+        "causal": 1
+      }
+    },
+    "problems": [
+      {
+        "code": "C002",
+        "level": "warning",
+        "claims": [
+          "C02",
+          "C03"
+        ],
+        "message": "same relation carries different values ['41.0', '41.8'] (('transformer (big)', 'achieves', 'bleu score', ('wmt 2014 english-to-french',)))",
+        "hint": "check whether these are different conditions/rows; if so add conditions[]"
+      }
+    ]
+  },
+  "uncertainty": [
+    {
+      "claim": "Individual attention heads appear to learn to perform different tasks.",
+      "kind": "authored_hedge",
+      "statement": "the paper itself hedges this claim; the hedge is preserved, not resolved"
+    }
+  ],
+  "limits": [
+    "coverage is assertion-scoped, not paper-scoped: 20 assertions cite pages [1, 2, 3, 7, 8, 9] of 15 — absence of an assertion for a section is not evidence that the section makes no claims",
+    "values read from figures/plots are not machine-verified and must be marked evidence_type=figure"
+  ]
+}
