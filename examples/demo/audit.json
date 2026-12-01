@@ -1,0 +1,23 @@
+{
+  "assertions": 20,
+  "per_1000_words": 3.04,
+  "dimensions": {
+    "atomicity": 1.0,
+    "evidence": 1.0,
+    "provenance": 1.0,
+    "schema": 1.0,
+    "granularity": 1.0,
+    "ids": 1.0
+  },
+  "weights": {
+    "atomicity": 25,
+    "evidence": 25,
+    "provenance": 15,
+    "schema": 15,
+    "granularity": 10,
+    "ids": 10
+  },
+  "score": 100.0,
+  "schema_errors": [],
+  "status": "success"
+}
