@@ -1,0 +1,10 @@
+{
+  "case_id": "example-min-001",
+  "output_contract": {
+    "answers": "array of {answer, assertion_ids[]} answering the case question",
+    "nanopublications": "array of assertions, each with a verbatim evidence span and provenance",
+    "status": "success | partial | unable | refused"
+  },
+  "paper": { "title": "Attention Is All You Need", "year": 2017 },
+  "note": "Minimal example input. Supply the paper PDF as paper.pdf next to this file."
+}
