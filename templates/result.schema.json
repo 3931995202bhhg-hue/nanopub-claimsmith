@@ -1,0 +1,270 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nanopub-claimsmith/schema/result-1.0.0.json",
+  "title": "nanopub-claimsmith result",
+  "type": "object",
+  "required": ["case_id", "skill", "status", "task", "nanopublications", "sources", "verification", "uncertainty", "limits", "run"],
+  "additionalProperties": true,
+  "properties": {
+    "case_id": { "type": "string", "minLength": 1 },
+    "skill": {
+      "type": "object",
+      "required": ["name", "version", "schema_version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "schema_version": { "type": "string" }
+      }
+    },
+    "status": { "enum": ["success", "partial", "unable", "refused"] },
+    "status_reasons": { "type": "array", "items": { "type": "string" } },
+    "task": {
+      "type": "object",
+      "required": ["question", "answers"],
+      "properties": {
+        "question": { "type": ["string", "null"] },
+        "answers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "answer": { "type": "string" },
+              "assertion_ids": { "type": "array", "items": { "type": "string" } },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "nanopublications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["nanopub_id", "assertion", "provenance", "pubinfo"],
+        "properties": {
+          "nanopub_id": { "type": "string", "pattern": "^nanopub:sha256:[0-9a-f]{32}$" },
+          "assertion": {
+            "type": "object",
+            "required": ["assertion_id", "text", "claim_type", "subject", "relation", "object", "polarity", "conditions"],
+            "properties": {
+              "assertion_id": { "type": "string", "pattern": "^assertion:sha256:[0-9a-f]{32}$" },
+              "text": { "type": "string", "maxLength": 320 },
+              "claim_type": {
+                "enum": ["empirical_numeric", "comparative", "causal", "methodological", "negative", "definitional", "observational"]
+              },
+              "subject": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": { "type": "string", "minLength": 1 },
+                  "type": { "type": "string" }
+                }
+              },
+              "relation": { "type": "string", "minLength": 1 },
+              "object": {
+                "type": "object",
+                "required": ["name"],
+                "properties": {
+                  "name": { "type": "string", "minLength": 1 },
+                  "value": { "type": ["number", "string", "null"] },
+                  "unit": { "type": ["string", "null"] },
+                  "role": { "type": "string" }
+                }
+              },
+              "polarity": { "enum": ["affirms", "negates"] },
+              "hedge": { "type": "boolean" },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["type", "text"],
+                  "properties": { "type": { "type": "string" }, "text": { "type": "string" } }
+                }
+              },
+              "quantities": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": { "type": "string" },
+                    "value": { "type": ["number", "null"] },
+                    "unit": { "type": ["string", "null"] }
+                  }
+                }
+              }
+            }
+          },
+          "provenance": {
+            "type": "object",
+            "required": ["paper", "evidence", "extraction"],
+            "properties": {
+              "paper": {
+                "type": "object",
+                "required": ["title", "authors", "year", "source"],
+                "properties": {
+                  "title": { "type": "string", "minLength": 1 },
+                  "authors": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+                  "year": { "type": "integer", "minimum": 1800, "maximum": 2100 },
+                  "venue": { "type": ["string", "null"] },
+                  "version": { "type": ["string", "null"] },
+                  "identifiers": { "type": "object" },
+                  "source": {
+                    "type": "object",
+                    "required": ["source_id", "sha256", "normalisation"],
+                    "properties": {
+                      "source_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+                      "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                      "n_pages": { "type": "integer", "minimum": 1 },
+                      "extractor": { "type": "string" },
+                      "normalisation": { "type": "string" }
+                    }
+                  }
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "required": ["quote", "page", "page_char_start", "page_char_end", "paragraph", "verified"],
+                  "properties": {
+                    "quote": { "type": "string", "minLength": 25, "maxLength": 600 },
+                    "page": { "type": "integer", "minimum": 1 },
+                    "paragraph": { "type": "integer", "minimum": 0 },
+                    "page_char_start": { "type": "integer", "minimum": 0 },
+                    "page_char_end": { "type": "integer", "minimum": 1 },
+                    "global_start": { "type": "integer", "minimum": 0 },
+                    "global_end": { "type": "integer", "minimum": 1 },
+                    "role": { "enum": ["supports", "contradicts", "context"] },
+                    "evidence_type": { "enum": ["direct", "indirect", "figure", "table"] },
+                    "locator": { "type": "string" },
+                    "verified": { "const": true },
+                    "source_id": { "type": "string" },
+                    "match": {
+                      "type": "object",
+                      "properties": {
+                        "method": { "const": "exact_substring" },
+                        "normalisation": { "type": "string" }
+                      }
+                    }
+                  }
+                }
+              },
+              "extraction": { "type": "object" }
+            }
+          },
+          "pubinfo": {
+            "type": "object",
+            "required": ["creator", "created_at", "confidence", "status"],
+            "properties": {
+              "creator": { "type": "string" },
+              "created_at": { "type": "string" },
+              "confidence": {
+                "type": "object",
+                "properties": {
+                  "level": { "enum": ["high", "medium", "low"] },
+                  "basis": { "type": "string" },
+                  "n_evidence": { "type": "integer" },
+                  "all_spans_verified": { "type": "boolean" }
+                }
+              },
+              "status": { "enum": ["supported", "unverified", "contradicted"] },
+              "claim_cid": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["source_id", "sha256", "n_pages"],
+        "properties": {
+          "source_id": { "type": "string" },
+          "sha256": { "type": "string" },
+          "n_pages": { "type": "integer" },
+          "n_chars": { "type": ["integer", "null"] },
+          "extractor": { "type": ["string", "null"] },
+          "normalisation": { "type": "string" },
+          "warnings": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": ["counts", "coverage", "problems"],
+      "properties": {
+        "counts": {
+          "type": "object",
+          "required": ["assertions", "errors", "warnings"],
+          "properties": {
+            "assertions": { "type": "integer", "minimum": 0 },
+            "errors": { "type": "integer", "minimum": 0 },
+            "warnings": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "coverage": {
+          "type": "object",
+          "required": ["n_assertions", "n_with_verified_evidence", "evidence_rate"],
+          "properties": {
+            "n_assertions": { "type": "integer", "minimum": 0 },
+            "n_with_verified_evidence": { "type": "integer", "minimum": 0 },
+            "evidence_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+            "n_evidence_spans": { "type": "integer" },
+            "n_direct_spans": { "type": "integer" },
+            "direct_span_rate": { "type": "number" },
+            "pages_cited": { "type": "array", "items": { "type": "integer" } },
+            "pages_total": { "type": "integer" },
+            "page_span": { "type": "number" },
+            "claim_type_mix": { "type": "object" }
+          }
+        },
+        "problems": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["code", "level", "message"],
+            "properties": {
+              "code": { "type": "string" },
+              "level": { "enum": ["error", "warning"] },
+              "claim": { "type": "string" },
+              "field": { "type": "string" },
+              "message": { "type": "string" },
+              "hint": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "uncertainty": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim", "kind", "statement"],
+        "properties": {
+          "claim": { "type": "string" },
+          "kind": { "enum": ["no_evidence", "indirect_evidence", "authored_hedge", "conflict", "table_only", "figure_only"] },
+          "statement": { "type": "string" }
+        }
+      }
+    },
+    "limits": { "type": "array", "items": { "type": "string" } },
+    "contract": {
+      "type": "object",
+      "properties": {
+        "declared_fields": { "type": "object" },
+        "note": { "type": "string" }
+      }
+    },
+    "run": {
+      "type": "object",
+      "properties": {
+        "created_at": { "type": "string" },
+        "skill_version": { "type": "string" },
+        "inputs": { "type": "object" }
+      }
+    }
+  }
+}
