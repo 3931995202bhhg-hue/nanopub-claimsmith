@@ -1,0 +1,59 @@
+{
+  "paper": {
+    "title": "Attention Is All You Need",
+    "authors": ["Ashish Vaswani", "Noam Shazeer", "Niki Parmar", "Jakob Uszkoreit",
+                "Llion Jones", "Aidan N. Gomez", "Lukasz Kaiser", "Illia Polosukhin"],
+    "year": 2017,
+    "venue": "31st Conference on Neural Information Processing Systems (NIPS 2017), Long Beach, CA, USA",
+    "version": "v7",
+    "identifiers": { "arxiv": "1706.03762v7", "url": "https://arxiv.org/abs/1706.03762v7" }
+  },
+  "task": {
+    "question": "What BLEU score does the Transformer (big) reach on WMT 2014 English-to-German, and what does it beat by how much?",
+    "answers": []
+  },
+  "claims": [
+    {
+      "cid": "C01",
+      "text": "The Transformer (big) achieves 28.4 BLEU on the WMT 2014 English-to-German translation task.",
+      "claim_type": "empirical_numeric",
+      "subject": { "name": "Transformer (big)", "type": "model" },
+      "relation": "achieves",
+      "object": { "name": "BLEU score", "value": 28.4, "unit": "BLEU", "role": "metric_value" },
+      "polarity": "affirms",
+      "conditions": [
+        { "type": "dataset", "text": "WMT 2014 English-to-German" },
+        { "type": "evaluation_split", "text": "newstest2014" }
+      ],
+      "quantities": [{ "name": "BLEU", "value": 28.4, "unit": "BLEU" }],
+      "evidence": [
+        {
+          "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.",
+          "page": 8, "role": "supports", "evidence_type": "direct", "locator": "Section 6.1"
+        }
+      ],
+      "confidence_basis": "verbatim span; the same number appears in the abstract"
+    },
+    {
+      "cid": "C02",
+      "text": "The Transformer (big) outperforms the best previously reported models, including ensembles, by more than 2.0 BLEU on WMT 2014 English-to-German.",
+      "claim_type": "comparative",
+      "subject": { "name": "Transformer (big)", "type": "model" },
+      "relation": "outperforms",
+      "object": { "name": "best previously reported models including ensembles", "value": 2.0, "unit": "BLEU", "role": "margin" },
+      "polarity": "affirms",
+      "conditions": [
+        { "type": "dataset", "text": "WMT 2014 English-to-German" },
+        { "type": "comparison", "text": "baseline = best previously reported models, including ensembles" }
+      ],
+      "quantities": [{ "name": "BLEU margin", "value": 2.0, "unit": "BLEU" }],
+      "evidence": [
+        {
+          "quote": "On the WMT 2014 English-to-German translation task, the big transformer model (Transformer (big) in Table 2) outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.",
+          "page": 8, "role": "supports", "evidence_type": "direct", "locator": "Section 6.1"
+        }
+      ],
+      "confidence_basis": "the margin is stated as a lower bound ('more than 2.0')"
+    }
+  ]
+}
