@@ -1,0 +1,78 @@
+# Resource manifest — nanopub-claimsmith
+#
+# Entry point declared by the platform. Every path below is relative to the
+# submission root. Versions are the ones the bundled run was verified against;
+# the skill degrades to pypdf/pdftotext when pymupdf is absent.
+
+schema: resources/v1
+skill:
+  name: nanopub-claimsmith
+  version: 1.0.0
+  entry: SKILL.md
+  license: MIT
+
+runtime:
+  python: ">=3.9"
+  stdlib_only: true          # no pip install required for the core pipeline
+  optional:
+    - name: pymupdf
+      version: ">=1.23,<3"
+      purpose: PDF text extraction (preferred) and page rasterisation for anchor figures
+      required: false
+      fallback: pypdf, then pdftotext
+    - name: pypdf
+      version: ">=3.0"
+      purpose: PDF text extraction fallback
+      required: false
+    - name: Pillow
+      version: ">=9.0"
+      purpose: figure rendering
+      required: false
+      fallback: figures are skipped, JSON outputs unaffected
+  verified_against:
+    python: "3.12.14"
+    pymupdf: "2.2"
+    pypdf: "7.2.0"
+    pillow: "12.3.0"
+
+entrypoints:
+  cli: scripts/cli.py
+  selftest: scripts/selftest.py
+  module: scripts/nano/
+
+inputs:
+  required:
+    - path: /input/paper.pdf        # or any *.pdf discovered under the case directory
+      kind: pdf
+  optional:
+    - path: /input/case.json        # case_id and output_contract are read from here
+      kind: json
+    - path: /input/task.md          # question text, becomes task.question
+      kind: markdown
+  authored:
+    - path: /app/work/claims.json   # the agent writes this; schema in references/field-dictionary.md
+
+outputs:
+  - path: /app/output/result.json
+    kind: json
+    required: true
+    schema: templates/result.schema.json
+  - path: /app/output/nanopubs.jsonld
+    kind: jsonld
+  - path: /app/output/assertions.csv
+    kind: csv
+  - path: /app/output/validation.json
+    kind: json
+  - path: /app/output/source.json
+    kind: json
+    note: canonical page text; lets a reviewer re-check every span without the PDF
+  - path: /app/output/figures/*.png
+    kind: png
+
+limits:
+  max_text_files: 50
+  max_file_bytes: 512000
+  max_total_bytes: 2097152
+  symlinks: forbidden
+  network: none
+  determinism: identical inputs and claims produce identical ids and payload
